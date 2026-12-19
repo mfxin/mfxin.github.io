@@ -376,6 +376,59 @@ body {
   font-size: 0.8125rem;
 }
 
+.email-subscribe-card {
+  background: var(--site-teal-soft);
+  border: 1px solid color-mix(in srgb, var(--site-teal) 18%, transparent);
+  border-radius: 12px;
+  margin: 20px 0 24px;
+  padding: 18px 20px 16px;
+}
+
+.email-subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.email-subscribe-form label {
+  flex-basis: 100%;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.email-subscribe-form input[type="email"] {
+  background: var(--body-bg-color);
+  border: 1px solid var(--site-line);
+  border-radius: 8px;
+  color: var(--site-ink);
+  flex: 1 1 220px;
+  font: inherit;
+  min-width: 0;
+  padding: 8px 12px;
+}
+
+.email-subscribe-form button {
+  background: var(--site-teal);
+  border: 1px solid var(--site-teal);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9375rem;
+  padding: 8px 16px;
+}
+
+.email-subscribe-form button:hover {
+  filter: brightness(1.08);
+}
+
+.email-subscribe-note {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+
 .footer-subscribe {
   font-size: 0.8125rem;
   margin-top: 10px;
@@ -391,6 +444,15 @@ body {
 .footer-subscribe a:hover {
   color: var(--site-teal);
   text-decoration-color: var(--site-teal);
+}
+
+.footer-subscribe-sep {
+  color: var(--site-muted);
+  margin: 0 6px;
+}
+
+.footer-subscriber-count {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Figures used inside articles. The LPDDR6 schematic scrolls on small screens

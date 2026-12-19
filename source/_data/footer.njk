@@ -1,5 +1,9 @@
 <div class="footer-subscribe">
-  <a href="/subscribe/" aria-label="RSS 订阅说明">
-    <i class="fa fa-rss fa-fw" aria-hidden="true"></i>RSS 订阅
+  <a href="/subscribe/" aria-label="订阅说明">
+    <i class="fa fa-envelope fa-fw" aria-hidden="true"></i>订阅
+  </a>
+  <span class="footer-subscribe-sep" aria-hidden="true">·</span>
+  <a href="/subscribe/#email" class="footer-subscriber-count" title="Buttondown 邮件订阅人数，约每小时更新">
+    邮件订阅 <strong>{{ site.data.subscriber_count.count | default(0) }}</strong> 人
   </a>
 </div>

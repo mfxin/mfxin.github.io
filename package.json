@@ -5,6 +5,7 @@
   "description": "芯领神会 — Fanxin Meng 的个人博客",
   "scripts": {
     "clean": "hexo clean",
+    "prebuild": "node tools/fetch-subscriber-count.mjs",
     "build": "hexo generate",
     "server": "hexo server",
     "new": "hexo new post"

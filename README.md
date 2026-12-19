@@ -9,7 +9,7 @@ Fanxin Meng 的个人博客，使用 **Hexo + NexT + GitHub Pages** 搭建。布
 - 线上地址：<https://mfxin.github.io/>
 - 源码仓库：<https://github.com/mfxin/mfxin.github.io>
 - 当前状态：已发布 [LPDDR6 总览](https://mfxin.github.io/2026/12/19/lpddr6-overview/)
-- 订阅说明：<https://mfxin.github.io/subscribe/>
+- 订阅与邮件订阅人数：<https://mfxin.github.io/subscribe/>
 
 ## 技术栈
 
@@ -61,9 +61,14 @@ description: 一句话摘要，会用于摘要和分享卡片。
 
 ## 订阅说明
 
-侧栏的 RSS 图标、关于页的“RSS / Atom”和页脚的“RSS 订阅”都指向 `/subscribe/`，而不是直接打开 XML。订阅页会说明 Atom feed 的用法，并提供“复制 Atom 地址”按钮；真正的 feed 地址仍是 `/atom.xml`，`<link rel="alternate">` 也保持指向它，RSS 阅读器可以正常自动发现。
+侧栏的 RSS 图标、关于页的“RSS / Atom”和页脚的“订阅”都指向 `/subscribe/`，而不是直接打开 XML。订阅页提供两种方式：
 
-本站没有接入邮件订阅，也没有展示 RSS 订阅人数：GitHub Pages 是纯静态托管，RSS 阅读器直接拉取 `atom.xml`，没有中心账号或读者名单。若以后需要可验证的订阅关系，需要接入邮件订阅服务，或部署自己的 RSS 访问网关。不要把页面访问量或点击量当成订阅数。
+- **邮件订阅**：表单提交到 Buttondown（`https://buttondown.com/api/emails/embed-subscribe/mfxin`）；读者确认后，新文章会通过邮件送达。页脚显示 Buttondown 的确认订阅人数。
+- **RSS / Atom**：真正的 feed 地址仍是 `/atom.xml`，`<link rel="alternate">` 保持指向它，RSS 阅读器可以正常自动发现；订阅页提供“复制 Atom 地址”按钮。
+
+订阅人数由 `npm run build` 之前的 `tools/fetch-subscriber-count.mjs` 读取 Buttondown API 生成到 `source/_data/subscriber_count.json`。GitHub Actions 的 `BUTTONDOWN_API_KEY` secret 提供 API 凭证；工作流每小时也会重新构建一次，更新页脚数字。若本地没有该环境变量，脚本会保留上次的计数文件，不阻塞构建。当前 secret 使用 Buttondown 自动生成的 Primary Key；更稳妥的做法是在 Buttondown 后台新建一个只授予 `Subscribers: Read` 权限的 Key 并替换 secret。
+
+RSS 读者直接拉取 `atom.xml`，没有登录或关注关系，站点无法知道他们是谁。因此页脚的“邮件订阅 N 人”**只统计 Buttondown 的确认邮件订阅者**，不包含 RSS 读者，也不展示邮箱地址。不要把页面访问量或点击量当成订阅数。
 
 ## 发布到 GitHub Pages
 
@@ -85,8 +90,9 @@ description: 一句话摘要，会用于摘要和分享卡片。
 | 零文章时的首页 / 归档 / Atom 兜底 | `scripts/empty-blog.js` |
 | 本地搜索的零文章提示 | `source/js/blog.js` |
 | 部署后的 CSS / JS 缓存刷新 | `scripts/asset-version.js` |
-| 订阅页与复制按钮 | `source/subscribe/index.md`、`source/js/subscribe.js` |
-| 页脚 RSS 订阅入口 | `source/_data/footer.njk` |
+| 订阅页、邮件表单与复制按钮 | `source/subscribe/index.md`、`source/js/subscribe.js` |
+| 页脚订阅入口与人数 | `source/_data/footer.njk` |
+| 从 Buttondown 更新订阅人数 | `tools/fetch-subscriber-count.mjs`、`source/_data/subscriber_count.json` |
 | 新文章模板 | `scaffolds/post.md` |
 
 头像来自 GitHub 账号 `mfxin`，已下载到本地，运行时不会请求 GitHub。当前社交链接只有 GitHub 和本站 RSS；如需修改，编辑 `_config.next.yml` 的 `social`。
@@ -100,13 +106,15 @@ description: 一句话摘要，会用于摘要和分享卡片。
 ├── scaffolds/                    # 新建文章 / 页面模板
 ├── scripts/empty-blog.js         # 空站兜底（有文章后自动失效）
 ├── scripts/asset-version.js      # 给 CSS / JS 加构建版本，避免旧缓存混用
+├── tools/fetch-subscriber-count.mjs # 构建前更新 Buttondown 订阅人数
 ├── source/
 │   ├── _posts/                   # 文章目录（含 LPDDR6 总览）
 │   ├── _data/head.njk            # 自定义样式与 RSS 发现链接
 │   ├── about/                    # 关于页
 │   ├── categories/               # 分类总览页
 │   ├── css/custom.css            # 自定义样式
-│   ├── _data/footer.njk          # 页脚 RSS 订阅入口
+│   ├── _data/footer.njk          # 页脚订阅入口与订阅人数
+│   ├── _data/subscriber_count.json # 最近一次更新的订阅人数
 │   ├── images/                   # 头像与图标
 │   ├── js/blog.js                # 零文章时的搜索提示
 │   ├── js/subscribe.js           # 订阅页的复制按钮

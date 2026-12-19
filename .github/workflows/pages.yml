@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -33,6 +35,8 @@ jobs:
         run: npm ci
 
       - name: Build site with Hexo
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
         run: npm run build
 
       - name: Upload Pages artifact
