@@ -1,0 +1,344 @@
+/* 芯领神会 — small, intentional overrides on top of NexT. */
+
+:root {
+  --site-ink: #0f172a;
+  --site-muted: #526173;
+  --site-line: #e5ebee;
+  --site-teal: #0f766e;
+  --site-teal-soft: #e6f4f1;
+  --site-code-ring: rgba(15, 118, 110, 0.16);
+  --site-radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --site-ink: #e6edf3;
+    --site-muted: #9fb0c0;
+    --site-line: #2d3b47;
+    --site-teal: #5eead4;
+    --site-teal-soft: rgba(45, 212, 191, 0.12);
+    --site-code-ring: rgba(94, 234, 212, 0.14);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    background: #115e59;
+    color: #f0fdfa;
+  }
+}
+
+/* Header: keep the clean, quiet reference layout, with a few precise details. */
+.site-brand-container .brand {
+  letter-spacing: 0.04em;
+}
+
+.site-title {
+  font-weight: 650;
+}
+
+.site-nav .menu-item a,
+.site-nav .menu-item .popup-trigger {
+  letter-spacing: 0.01em;
+}
+
+.main-menu .menu-item-active a {
+  color: var(--site-teal);
+}
+
+.menu-item-active a::after {
+  background: var(--site-teal);
+}
+
+/* Home feed: make titles read like editorial headlines, not generic cards. */
+.post-block .post-title,
+.post-title {
+  color: var(--site-ink);
+  letter-spacing: -0.015em;
+}
+
+.post-block .post-title a,
+.post-title a {
+  border-bottom: 0;
+}
+
+.post-block .post-title a:hover,
+.post-title a:hover {
+  color: var(--site-teal);
+}
+
+.post-body {
+  color: var(--site-ink);
+  line-height: 1.9;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  color: var(--site-ink);
+  scroll-margin-top: 80px;
+}
+
+.post-body h3 {
+  margin-top: 2.15em;
+}
+
+.post-body h4 {
+  margin-top: 1.65em;
+}
+
+.post-body a {
+  color: var(--site-teal);
+  text-decoration-color: color-mix(in srgb, var(--site-teal) 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.post-body a:hover {
+  border-bottom-color: var(--site-teal);
+  color: var(--site-teal);
+}
+
+/* Inline code stays readable without overpowering the prose. */
+.post-body code:not(pre code) {
+  background: var(--site-teal-soft);
+  border: 1px solid color-mix(in srgb, var(--site-teal) 14%, transparent);
+  border-radius: 5px;
+  color: var(--site-ink);
+  padding: 0.1em 0.38em;
+  word-break: break-word;
+}
+
+/* Code blocks are the hero material of a SystemVerilog notebook. */
+.post-body figure.highlight,
+.post-body pre {
+  border-radius: var(--site-radius);
+  box-shadow: 0 0 0 1px var(--site-code-ring), 0 12px 32px rgba(15, 23, 42, 0.08);
+  margin: 1.4em 0 1.8em;
+}
+
+.post-body figure.highlight pre,
+.post-body pre {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.post-body .highlight {
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.post-body table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.post-body blockquote {
+  background: var(--site-teal-soft);
+  border-left: 3px solid var(--site-teal);
+  border-radius: 0 8px 8px 0;
+  padding: 0.8em 1.1em;
+}
+
+/* Sidebar: same information architecture as the reference, a quieter ink tone. */
+.sidebar {
+  background:
+    radial-gradient(circle at 50% 0, rgba(20, 184, 166, 0.12), transparent 36%),
+    #0d1b24;
+}
+
+.sidebar .site-author-name {
+  color: #f1f5f9;
+}
+
+.sidebar .site-description {
+  color: #a9bcc8;
+}
+
+.sidebar .site-author-image {
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.08);
+}
+
+.sidebar a:hover {
+  color: #f8fafc;
+}
+
+.sidebar-toc-active .sidebar-nav-toc,
+.sidebar-overview-active .sidebar-nav-overview {
+  color: #5eead4;
+  border-bottom-color: #5eead4;
+}
+
+.sidebar .post-toc .nav .nav-child a,
+.sidebar .post-toc .nav a {
+  color: #9fb3c2;
+}
+
+.sidebar .post-toc .nav a:hover,
+.sidebar .post-toc .nav .active > a {
+  color: #5eead4;
+}
+
+.sidebar .site-state-item strong {
+  color: #f1f5f9;
+}
+
+.sidebar .site-state-item-name,
+.sidebar .links-of-author a {
+  color: #9fb3c2;
+}
+
+/* Pagination and small controls. */
+.pagination .page-number.current {
+  background: var(--site-teal);
+  border-color: var(--site-teal);
+  color: #fff;
+}
+
+.back-to-top {
+  color: var(--site-teal);
+}
+
+.back-to-top:hover {
+  background: var(--site-teal);
+  color: #fff;
+}
+
+/* Reading progress line in the accent color. */
+.reading-progress-bar {
+  background: var(--site-teal);
+}
+
+/* Friendlier keyboard focus without changing the visual system. */
+:focus-visible {
+  outline: 2px solid var(--site-teal);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (max-width: 767px) {
+  .post-body {
+    line-height: 1.82;
+  }
+
+  .post-body figure.highlight pre,
+  .post-body pre {
+    font-size: 0.8125rem;
+  }
+
+  .post-body figure.highlight,
+  .post-body pre {
+    border-radius: 10px;
+    margin-left: -6px;
+    margin-right: -6px;
+  }
+}
+
+/* Empty blog: a deliberate blank page, never a broken feed. */
+.empty-state {
+  margin: 5vh auto 0;
+  max-width: 520px;
+  padding: 40px 24px 48px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+  display: block;
+  height: 64px;
+  margin: 0 auto 24px;
+  width: 64px;
+}
+
+.empty-state h2 {
+  color: var(--site-ink);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.empty-state p {
+  color: var(--site-muted);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+.empty-state-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  justify-content: center;
+  margin-top: 26px !important;
+}
+
+.empty-state-links a {
+  border-bottom: 0;
+  color: var(--site-ink);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--site-line);
+  text-underline-offset: 0.32em;
+}
+
+.empty-state-links a:hover {
+  color: var(--site-teal);
+  text-decoration-color: var(--site-teal);
+}
+
+.empty-state-links .empty-state-primary {
+  color: var(--site-teal);
+  text-decoration-color: color-mix(in srgb, var(--site-teal) 45%, transparent);
+}
+
+.empty-state-compact {
+  margin-top: 0;
+  padding-bottom: 12px;
+}
+
+/* The stock zero-state labels get a little more presence. */
+.tag-cloud-title,
+.category-all-title {
+  color: var(--site-muted);
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  padding: 28px 0 18px;
+}
+
+/* The reference opens its sidebar from article pages, not from the home feed. */
+body:has(.main-inner.index) .sidebar-toggle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

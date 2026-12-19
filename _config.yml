@@ -1,0 +1,115 @@
+# Hexo Configuration
+# 文档：https://hexo.io/zh-cn/docs/configuration
+
+# Site
+title: 芯领神会
+subtitle: 记录学习与思考
+description: Fanxin Meng 的个人博客，记录学习与思考。
+keywords:
+  - 个人博客
+  - 学习笔记
+author: Fanxin Meng
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://mfxin.github.io
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :year-:month-:day-:title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: false
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+
+# Home page
+index_generator:
+  path: ''
+  per_page: 8
+  order_by: -date
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata
+meta_generator: true
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: empty
+
+# Pagination
+per_page: 8
+pagination_dir: page
+
+# Extensions
+theme: next
+
+# RSS
+feed:
+  type: atom
+  path: atom.xml
+  autodiscovery: false
+  limit: 20
+  hub:
+  content: true
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date
+  icon: /images/favicon-32x32.png
+
+# Sitemap
+sitemap:
+  path: sitemap.xml
+  tags: true
+  categories: true
+
+# Local search
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+  limit: 10000
+
+# Word count and reading time (shown in post metadata once posts are added)
+symbols_count_time:
+  symbols: true
+  time: true
+  total_symbols: false
+  total_time: false
+  exclude_codeblock: false
+  wpm: 275
+  suffix: 'mins.'

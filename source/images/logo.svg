@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="芯领神会芯片图标">
+  <rect x="150" y="150" width="212" height="212" rx="54" fill="none" stroke="#111827" stroke-width="28"/>
+  <rect x="221" y="221" width="70" height="70" rx="22" fill="#111827"/>
+  <g stroke="#111827" stroke-width="24" stroke-linecap="round">
+    <path d="M76 195h74M362 195h74M76 256h74M362 256h74M76 317h74M362 317h74"/>
+    <path d="M195 76v74M256 76v74M317 76v74M195 362v74M256 362v74M317 362v74"/>
+  </g>
+</svg>

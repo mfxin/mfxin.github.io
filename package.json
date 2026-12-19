@@ -1,0 +1,35 @@
+{
+  "name": "mfxin-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "芯领神会 — Fanxin Meng 的个人博客",
+  "scripts": {
+    "clean": "hexo clean",
+    "build": "hexo generate",
+    "server": "hexo server",
+    "new": "hexo new post"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "hexo": "8.1.2",
+    "hexo-generator-archive": "2.0.0",
+    "hexo-generator-category": "2.0.0",
+    "hexo-generator-feed": "4.0.0",
+    "hexo-generator-index": "4.0.0",
+    "hexo-generator-searchdb": "1.5.0",
+    "hexo-generator-sitemap": "3.0.1",
+    "hexo-generator-tag": "2.0.0",
+    "hexo-renderer-marked": "7.0.1",
+    "hexo-renderer-stylus": "3.0.1",
+    "hexo-theme-next": "8.29.1",
+    "hexo-word-counter": "0.3.0-rc.1"
+  },
+  "devDependencies": {
+    "hexo-server": "3.0.0"
+  }
+}
