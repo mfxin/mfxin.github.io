@@ -8,7 +8,7 @@ Fanxin Meng 的个人博客，使用 **Hexo + NexT + GitHub Pages** 搭建。布
 
 - 线上地址：<https://mfxin.github.io/>
 - 源码仓库：<https://github.com/mfxin/mfxin.github.io>
-- 当前状态：已发布 [LPDDR6 总览](https://mfxin.github.io/2026/12/19/lpddr6-overview/)
+- 当前状态：已发布 [LPDDR6 总览](https://mfxin.github.io/2026/12/19/lpddr6-overview/) 和 [LPDDR 中的 CAS](https://mfxin.github.io/2026/12/19/lpddr-cas-role/)
 - 订阅与邮件订阅人数：<https://mfxin.github.io/subscribe/>
 
 ## 技术栈
@@ -108,7 +108,7 @@ RSS 读者直接拉取 `atom.xml`，没有登录或关注关系，站点无法�
 ├── scripts/asset-version.js      # 给 CSS / JS 加构建版本，避免旧缓存混用
 ├── tools/fetch-subscriber-count.mjs # 构建前更新 Buttondown 订阅人数
 ├── source/
-│   ├── _posts/                   # 文章目录（含 LPDDR6 总览）
+│   ├── _posts/                   # 文章目录（LPDDR6 总览、LPDDR 中的 CAS）
 │   ├── _data/head.njk            # 自定义样式与 RSS 发现链接
 │   ├── about/                    # 关于页
 │   ├── categories/               # 分类总览页

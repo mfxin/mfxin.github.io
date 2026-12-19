@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">LPDDR5X 中 CAS、READ/WRITE 与 RL/WL 的关系</title>
+  <desc id="desc">可选的 CAS 命令位于 READ 或 WRITE 之前，为它提供 B3、WCK2CK Sync、Write-X 或数据复制等操作数。READ 后经过 RL 时间出现 DQ 读数据，WRITE 后经过 WL 时间开始写入采样。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5eead4"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="20" fill="#0b1c26"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="40" y="48" fill="#e6f4f1" font-size="26" font-weight="700">LPDDR5X：CAS、列命令与 RL/WL</text>
+    <text x="40" y="75" fill="#8fa9b7" font-size="15">以 READ / WRITE 为例 · 时间轴不按比例</text>
+
+    <text x="40" y="142" fill="#5eead4" font-size="17" font-weight="700">READ</text>
+    <rect x="130" y="111" width="140" height="48" rx="10" fill="#102a30" stroke="#4fc8b9" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="200" y="140" text-anchor="middle" fill="#b5e8e0" font-size="17" font-weight="600">CAS（按需）</text>
+    <line x1="270" y1="135" x2="301" y2="135" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="310" y="111" width="130" height="48" rx="10" fill="#143542" stroke="#2d6170" stroke-width="1.5"/>
+    <text x="375" y="141" text-anchor="middle" fill="#f1f5f9" font-size="18" font-weight="650">READ</text>
+    <line x1="440" y1="135" x2="611" y2="135" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="525" y="123" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="650">RL × tCK</text>
+    <rect x="620" y="111" width="300" height="48" rx="10" fill="#163447" stroke="#2d6170" stroke-width="1.5"/>
+    <text x="770" y="141" text-anchor="middle" fill="#f1f5f9" font-size="17" font-weight="600">DQ 读数据突发</text>
+
+    <text x="40" y="225" fill="#5eead4" font-size="17" font-weight="700">WRITE</text>
+    <rect x="130" y="194" width="140" height="48" rx="10" fill="#102a30" stroke="#4fc8b9" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="200" y="223" text-anchor="middle" fill="#b5e8e0" font-size="17" font-weight="600">CAS（按需）</text>
+    <line x1="270" y1="218" x2="301" y2="218" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="310" y="194" width="130" height="48" rx="10" fill="#143542" stroke="#2d6170" stroke-width="1.5"/>
+    <text x="375" y="224" text-anchor="middle" fill="#f1f5f9" font-size="18" font-weight="650">WRITE</text>
+    <line x1="440" y1="218" x2="611" y2="218" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="525" y="206" text-anchor="middle" fill="#5eead4" font-size="16" font-weight="650">WL × tCK</text>
+    <rect x="620" y="194" width="300" height="48" rx="10" fill="#163447" stroke="#2d6170" stroke-width="1.5"/>
+    <text x="770" y="224" text-anchor="middle" fill="#f1f5f9" font-size="17" font-weight="600">DQ 写入数据突发</text>
+
+    <rect x="40" y="270" width="880" height="162" rx="14" fill="#102731" stroke="#264b57" stroke-width="1.2"/>
+    <text x="64" y="302" fill="#fbbf24" font-size="16" font-weight="650">CAS 的操作数（LPDDR5X 示例，互斥组合见标准表 8）</text>
+    <text x="64" y="333" fill="#d5e4ea" font-size="15">• B3：指定这次 READ 的突发起点 / 顺序</text>
+    <text x="64" y="360" fill="#d5e4ea" font-size="15">• WS_RD / WS_WR / WS_FS：请求 WCK2CK Sync</text>
+    <text x="64" y="387" fill="#d5e4ea" font-size="15">• WRX、WXSA / WXSB：Write-X；DC0–DC3：Data Copy</text>
+    <text x="64" y="415" fill="#8fa9b7" font-size="14">CAS 操作数只对紧随其后的 READ / WRITE 有效，不是粘滞配置。</text>
+  </g>
+</svg>
