@@ -247,6 +247,15 @@ body {
     margin-left: -6px;
     margin-right: -6px;
   }
+
+  .post-body figure.article-figure {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .post-body figure.article-figure img {
+    min-width: 720px;
+  }
 }
 
 /* Empty blog: a deliberate blank page, never a broken feed. */
@@ -334,6 +343,32 @@ body {
 
 .search-empty-state span {
   font-size: 0.875rem;
+}
+
+/* Figures used inside articles. The LPDDR6 schematic scrolls on small screens
+   so its labels stay readable instead of shrinking to a thumbnail. */
+.post-body figure.article-figure {
+  margin: 2em 0 2.2em;
+}
+
+.post-body figure.article-figure img {
+  border: 1px solid var(--site-line);
+  border-radius: 14px;
+  box-sizing: border-box;
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.post-body figure.article-figure figcaption {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 10px auto 0;
+  text-align: center;
 }
 
 /* The stock zero-state labels get a little more presence. */

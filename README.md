@@ -8,7 +8,7 @@ Fanxin Meng 的个人博客，使用 **Hexo + NexT + GitHub Pages** 搭建。布
 
 - 线上地址：<https://mfxin.github.io/>
 - 源码仓库：<https://github.com/mfxin/mfxin.github.io>
-- 当前状态：**空博客，没有迁移或预置任何文章**
+- 当前状态：已发布 [LPDDR6 总览](https://mfxin.github.io/2026/12/19/lpddr6-overview/)
 
 ## 技术栈
 
@@ -30,7 +30,7 @@ npm run server
 
 打开 <http://localhost:4000>。构建静态文件用 `npm run build`，产物在 `public/`。
 
-## 写第一篇文章
+## 写一篇新文章
 
 ```bash
 npm run new -- "我的第一篇文章"
@@ -56,7 +56,7 @@ description: 一句话摘要，会用于摘要和分享卡片。
 “阅读全文”之后的内容。
 ```
 
-发布第一篇文章后，Hexo 自带的首页、归档、分类、标签和 Atom 生成器会自动接管；`scripts/empty-blog.js` 里给零文章状态准备的兜底页面会自动退出，无需手动删除。
+有了文章后，Hexo 自带的首页、归档、分类、标签和 Atom 生成器会自动接管；`scripts/empty-blog.js` 里给零文章状态准备的兜底页面会自动退出，无需手动删除。
 
 ## 发布到 GitHub Pages
 
@@ -92,7 +92,7 @@ description: 一句话摘要，会用于摘要和分享卡片。
 ├── scripts/empty-blog.js         # 空站兜底（有文章后自动失效）
 ├── scripts/asset-version.js      # 给 CSS / JS 加构建版本，避免旧缓存混用
 ├── source/
-│   ├── _posts/                   # 文章目录，目前只有 .gitkeep
+│   ├── _posts/                   # 文章目录（含 LPDDR6 总览）
 │   ├── _data/head.njk            # 自定义样式与 RSS 发现链接
 │   ├── about/                    # 关于页
 │   ├── categories/               # 分类总览页
@@ -108,15 +108,15 @@ description: 一句话摘要，会用于摘要和分享卡片。
 └── package-lock.json
 ```
 
-## 空站行为
+## 空站兜底
 
-Hexo 自带生成器在零文章时不会输出首页、归档页和 Atom。`scripts/empty-blog.js` 只在文章数为 0 时补上：
+Hexo 自带生成器在零文章时不会输出首页、归档页和 Atom。现在已有文章，所以下面这些兜底不会被触发；如果以后把文章全部移走，它们会再次生效。`scripts/empty-blog.js` 只在文章数为 0 时补上：
 
 - 带空状态说明的首页 `/`
 - 带空状态说明的归档页 `/archives/`
 - 一个合法的空 Atom feed `/atom.xml`
 
-分类、标签页面由普通页面生成，主题会显示“暂无分类 / 暂无标签”。本地搜索索引在零文章时会预加载，打开搜索会直接显示“还没有文章可搜索”，不会停在加载动画。
+分类、标签页面由普通页面生成，没有内容时会显示空状态。本地搜索索引会随站点预加载：零文章时显示“还没有文章可搜索”，发布文章后则按文章内容返回结果。
 
 GitHub Pages 会缓存 CSS / JS 约 10 分钟。`scripts/asset-version.js` 会为当次构建的本地 CSS / JS 链接自动追加 `?v=构建版本`，避免刷新后出现新 HTML 配旧样式的问题。
 

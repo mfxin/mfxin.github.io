@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+  <title id="title">LPDDR6 单 die 的 24-bit 通道结构</title>
+  <desc id="desc">一个 SoC 内存控制器连接一个 LPDDR6 die 的两个 12-bit 子通道。每个子通道有 12 根 DQ 和 4 根 CA，单次访问 32 字节。</desc>
+  <rect width="960" height="510" rx="20" fill="#0b1c26"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="40" y="55" fill="#e6f4f1" font-size="27" font-weight="700">LPDDR6：一个 die 的通道结构</text>
+    <text x="40" y="83" fill="#8fa9b7" font-size="15">JESD209-6 · x24 one-channel SDRAM device</text>
+
+    <rect x="330" y="108" width="300" height="74" rx="14" fill="#143542" stroke="#2d6170" stroke-width="1.5"/>
+    <text x="480" y="140" text-anchor="middle" fill="#f1f5f9" font-size="21" font-weight="650">SoC 内存控制器 + PHY</text>
+    <text x="480" y="164" text-anchor="middle" fill="#90aebb" font-size="14">Memory Controller</text>
+
+    <g fill="none" stroke="#4fc8b9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M420 182 V206 H260 V230"/>
+      <path d="M540 182 V206 H700 V230"/>
+    </g>
+    <text x="245" y="218" text-anchor="end" fill="#90aebb" font-size="13">12 DQ + 4 CA</text>
+    <text x="715" y="218" fill="#90aebb" font-size="13">12 DQ + 4 CA</text>
+
+    <g>
+      <rect x="70" y="232" width="380" height="150" rx="16" fill="#122b36" stroke="#2a5663" stroke-width="1.5"/>
+      <text x="98" y="267" fill="#5eead4" font-size="17" font-weight="650">Sub-channel 0</text>
+      <text x="98" y="318" fill="#f1f5f9" font-size="31" font-weight="700">12 × DQ</text>
+      <text x="330" y="317" fill="#fbbf24" font-size="21" font-weight="650">4 × CA</text>
+      <text x="98" y="350" fill="#90aebb" font-size="15">12-bit 数据子通道 · 每次访问 32 B</text>
+    </g>
+    <g>
+      <rect x="510" y="232" width="380" height="150" rx="16" fill="#122b36" stroke="#2a5663" stroke-width="1.5"/>
+      <text x="538" y="267" fill="#5eead4" font-size="17" font-weight="650">Sub-channel 1</text>
+      <text x="538" y="318" fill="#f1f5f9" font-size="31" font-weight="700">12 × DQ</text>
+      <text x="770" y="317" fill="#fbbf24" font-size="21" font-weight="650">4 × CA</text>
+      <text x="538" y="350" fill="#90aebb" font-size="15">12-bit 数据子通道 · 每次访问 32 B</text>
+    </g>
+
+    <text x="480" y="430" text-anchor="middle" fill="#5eead4" font-size="24" font-weight="700">2 × 12-bit = 24-bit 单通道 / die</text>
+    <text x="480" y="461" text-anchor="middle" fill="#b5c9d3" font-size="16">BL24：256 bit 用户数据 + 32 bit 元数据与保护</text>
+    <text x="480" y="487" text-anchor="middle" fill="#8fa9b7" font-size="14">原始带宽 32–43.2 GB/s · 按有效载荷折算约 28.4–38.4 GB/s</text>
+  </g>
+</svg>
