@@ -1,6 +1,6 @@
 node_modules/
 public/
-db.json
+db*.json
 *.log
 .DS_Store
 .artifacts/

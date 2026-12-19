@@ -315,6 +315,27 @@ body {
   padding-bottom: 12px;
 }
 
+.search-empty-state {
+  align-items: center;
+  color: var(--site-muted);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+}
+
+.search-empty-state p {
+  color: var(--site-ink);
+  font-size: 1.0625rem;
+  margin: 0 0 8px;
+}
+
+.search-empty-state span {
+  font-size: 0.875rem;
+}
+
 /* The stock zero-state labels get a little more presence. */
 .tag-cloud-title,
 .category-all-title {

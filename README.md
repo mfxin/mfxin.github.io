@@ -76,6 +76,8 @@ description: 一句话摘要，会用于摘要和分享卡片。
 | 头像、favicon、空状态芯片图标 | `source/images/` |
 | “关于”页内容 | `source/about/index.md` |
 | 零文章时的首页 / 归档 / Atom 兜底 | `scripts/empty-blog.js` |
+| 本地搜索的零文章提示 | `source/js/blog.js` |
+| 部署后的 CSS / JS 缓存刷新 | `scripts/asset-version.js` |
 | 新文章模板 | `scaffolds/post.md` |
 
 头像来自 GitHub 账号 `mfxin`，已下载到本地，运行时不会请求 GitHub。当前社交链接只有 GitHub 和本站 RSS；如需修改，编辑 `_config.next.yml` 的 `social`。
@@ -88,6 +90,7 @@ description: 一句话摘要，会用于摘要和分享卡片。
 ├── docs/                         # README 预览截图
 ├── scaffolds/                    # 新建文章 / 页面模板
 ├── scripts/empty-blog.js         # 空站兜底（有文章后自动失效）
+├── scripts/asset-version.js      # 给 CSS / JS 加构建版本，避免旧缓存混用
 ├── source/
 │   ├── _posts/                   # 文章目录，目前只有 .gitkeep
 │   ├── _data/head.njk            # 自定义样式与 RSS 发现链接
@@ -95,6 +98,7 @@ description: 一句话摘要，会用于摘要和分享卡片。
 │   ├── categories/               # 分类总览页
 │   ├── css/custom.css            # 自定义样式
 │   ├── images/                   # 头像与图标
+│   ├── js/blog.js                # 零文章时的搜索提示
 │   ├── tags/                     # 标签总览页
 │   ├── 404.md                    # 404 页面源文件
 │   └── robots.txt
@@ -112,7 +116,9 @@ Hexo 自带生成器在零文章时不会输出首页、归档页和 Atom。`scr
 - 带空状态说明的归档页 `/archives/`
 - 一个合法的空 Atom feed `/atom.xml`
 
-分类、标签页面由普通页面生成，主题会显示“暂无分类 / 暂无标签”。本地搜索索引在零文章时为空，打开搜索后输入关键词会看到无结果图标。
+分类、标签页面由普通页面生成，主题会显示“暂无分类 / 暂无标签”。本地搜索索引在零文章时会预加载，打开搜索会直接显示“还没有文章可搜索”，不会停在加载动画。
+
+GitHub Pages 会缓存 CSS / JS 约 10 分钟。`scripts/asset-version.js` 会为当次构建的本地 CSS / JS 链接自动追加 `?v=构建版本`，避免刷新后出现新 HTML 配旧样式的问题。
 
 ## 设计说明
 
