@@ -9,6 +9,7 @@ Fanxin Meng 的个人博客，使用 **Hexo + NexT + GitHub Pages** 搭建。布
 - 线上地址：<https://mfxin.github.io/>
 - 源码仓库：<https://github.com/mfxin/mfxin.github.io>
 - 当前状态：已发布 [LPDDR6 总览](https://mfxin.github.io/2026/12/19/lpddr6-overview/)
+- 订阅说明：<https://mfxin.github.io/subscribe/>
 
 ## 技术栈
 
@@ -58,6 +59,12 @@ description: 一句话摘要，会用于摘要和分享卡片。
 
 有了文章后，Hexo 自带的首页、归档、分类、标签和 Atom 生成器会自动接管；`scripts/empty-blog.js` 里给零文章状态准备的兜底页面会自动退出，无需手动删除。
 
+## 订阅说明
+
+侧栏的 RSS 图标、关于页的“RSS / Atom”和页脚的“RSS 订阅”都指向 `/subscribe/`，而不是直接打开 XML。订阅页会说明 Atom feed 的用法，并提供“复制 Atom 地址”按钮；真正的 feed 地址仍是 `/atom.xml`，`<link rel="alternate">` 也保持指向它，RSS 阅读器可以正常自动发现。
+
+本站没有接入邮件订阅，也没有展示 RSS 订阅人数：GitHub Pages 是纯静态托管，RSS 阅读器直接拉取 `atom.xml`，没有中心账号或读者名单。若以后需要可验证的订阅关系，需要接入邮件订阅服务，或部署自己的 RSS 访问网关。不要把页面访问量或点击量当成订阅数。
+
 ## 发布到 GitHub Pages
 
 1. 把改动提交并推送到 `main` 分支。
@@ -78,6 +85,8 @@ description: 一句话摘要，会用于摘要和分享卡片。
 | 零文章时的首页 / 归档 / Atom 兜底 | `scripts/empty-blog.js` |
 | 本地搜索的零文章提示 | `source/js/blog.js` |
 | 部署后的 CSS / JS 缓存刷新 | `scripts/asset-version.js` |
+| 订阅页与复制按钮 | `source/subscribe/index.md`、`source/js/subscribe.js` |
+| 页脚 RSS 订阅入口 | `source/_data/footer.njk` |
 | 新文章模板 | `scaffolds/post.md` |
 
 头像来自 GitHub 账号 `mfxin`，已下载到本地，运行时不会请求 GitHub。当前社交链接只有 GitHub 和本站 RSS；如需修改，编辑 `_config.next.yml` 的 `social`。
@@ -97,8 +106,11 @@ description: 一句话摘要，会用于摘要和分享卡片。
 │   ├── about/                    # 关于页
 │   ├── categories/               # 分类总览页
 │   ├── css/custom.css            # 自定义样式
+│   ├── _data/footer.njk          # 页脚 RSS 订阅入口
 │   ├── images/                   # 头像与图标
 │   ├── js/blog.js                # 零文章时的搜索提示
+│   ├── js/subscribe.js           # 订阅页的复制按钮
+│   ├── subscribe/                # 友好的订阅说明页
 │   ├── tags/                     # 标签总览页
 │   ├── 404.md                    # 404 页面源文件
 │   └── robots.txt

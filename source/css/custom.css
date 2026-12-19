@@ -345,6 +345,54 @@ body {
   font-size: 0.875rem;
 }
 
+.subscribe-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 20px 0 24px;
+}
+
+.subscribe-copy {
+  align-items: center;
+  background: var(--site-teal);
+  border: 1px solid var(--site-teal);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.9375rem;
+  gap: 4px;
+  padding: 8px 14px;
+}
+
+.subscribe-copy:hover {
+  filter: brightness(1.08);
+}
+
+.subscribe-status {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+}
+
+.footer-subscribe {
+  font-size: 0.8125rem;
+  margin-top: 10px;
+}
+
+.footer-subscribe a {
+  color: var(--site-teal);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--site-teal) 40%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.footer-subscribe a:hover {
+  color: var(--site-teal);
+  text-decoration-color: var(--site-teal);
+}
+
 /* Figures used inside articles. The LPDDR6 schematic scrolls on small screens
    so its labels stay readable instead of shrinking to a thumbnail. */
 .post-body figure.article-figure {

@@ -16,6 +16,6 @@ type: about
 - 主题：[NexT](https://theme-next.js.org/)（Muse）
 - 托管：[GitHub Pages](https://pages.github.com/)
 - 源码：[mfxin/mfxin.github.io](https://github.com/mfxin/mfxin.github.io)
-- 订阅：[Atom](/atom.xml)
+- 订阅：[RSS / Atom](/subscribe/)
 
 欢迎到 GitHub 找到我。
