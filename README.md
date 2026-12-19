@@ -17,7 +17,7 @@ Fanxin Meng 的个人博客，使用 **Hexo + NexT + GitHub Pages** 搭建。布
 - GitHub Actions 自动构建并部署到 GitHub Pages
 - 本地搜索（`hexo-generator-searchdb`）、Atom、Sitemap、robots.txt
 - 跟随系统的浅色 / 深色模式
-- 无统计脚本、无评论系统、无第三方字体
+- 无统计脚本、无评论系统；图标样式来自 Font Awesome CDN
 
 ## 本地运行
 
@@ -92,7 +92,6 @@ description: 一句话摘要，会用于摘要和分享卡片。
 │   ├── _posts/                   # 文章目录，目前只有 .gitkeep
 │   ├── _data/head.njk            # 自定义样式与 RSS 发现链接
 │   ├── about/                    # 关于页
-│   ├── archives/                 # 逐篇归档由 Hexo 生成
 │   ├── categories/               # 分类总览页
 │   ├── css/custom.css            # 自定义样式
 │   ├── images/                   # 头像与图标
